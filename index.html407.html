@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3 • Further Reading Practice (стр. 88–89) — 30 Игр</title>
+<style>
+  :root {
+    --card: #ffffff;
+    --ink: #22263d;
+    --muted: #56607e;
+    --primary: #ff477e;
+    --secondary: #4361ee;
+    --accent: #ff9f1c;
+    --green: #10b981;
+    --purple: #7209b7;
+    --border: #e0e7ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #a1c4fd 65%, #84fab0 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 1000px;
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: 0 20px 52px rgba(34, 38, 61, 0.24);
+    border: 4px solid #fff;
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #5f27cd 0%, #341f97 50%, #0984e3 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #ffd166, #ff9f1c);
+    color: #1d1e2c;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 25px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.22);
+  }
+  .header p {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    opacity: 0.95;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 20px;
+    background: #f4f7ff;
+    border-bottom: 2px solid var(--border);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .stats-pill {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .pill {
+    background: #fff;
+    border: 2px solid #dce3fa;
+    padding: 6px 13px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill.stars { border-color: #ff9f1c; color: #b76900; background: #fff9eb; }
+  .pill.done { border-color: #10b981; color: #065f46; background: #ecfdf5; }
+
+  .tool-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.15s;
+    color: #fff;
+    background: var(--secondary);
+    box-shadow: 0 3px 0 rgba(0,0,0,0.16);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+  .btn.pink { background: linear-gradient(135deg, #ff477e, #ff0a54); }
+  .btn.gold { background: linear-gradient(135deg, #ffd166, #ff9f1c); color: #1d1e2c; }
+  .btn.green { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn.purple { background: linear-gradient(135deg, #9b5de5, #7209b7); }
+  .btn.gray { background: #64748b; }
+
+  /* Сетка выбора 30 игр */
+  .games-nav {
+    padding: 14px 20px;
+    background: #eef2ff;
+    border-bottom: 2px solid var(--border);
+  }
+  .games-nav-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 5px;
+  }
+  @media (max-width: 760px) {
+    .games-grid { grid-template-columns: repeat(10, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .games-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+  .g-num-btn {
+    border: 2px solid #cfd8f6;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 6px 0;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .g-num-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    transform: scale(1.07);
+  }
+  .g-num-btn.completed {
+    background: #d1fae5;
+    border-color: #059669;
+    color: #065f46;
+  }
+  .g-num-btn.completed.active {
+    background: #059669;
+    color: #fff;
+  }
+
+  /* Рабочая область */
+  .stage {
+    padding: 22px 26px 28px;
+    min-height: 360px;
+  }
+  .game-card {
+    background: #f8faff;
+    border: 2px solid #e0e7ff;
+    border-radius: 22px;
+    padding: 20px 22px;
+  }
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #dce3fa;
+  }
+  .game-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #341f97;
+  }
+  .topic-tag {
+    background: #ffd166;
+    color: #1d1e2c;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .game-desc {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .prompt-banner {
+    background: linear-gradient(135deg, #eef2ff 0%, #fae8ff 100%);
+    border: 2px solid #e9d5ff;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 21px;
+    font-weight: 800;
+    color: #2e1065;
+  }
+  .ipa-big {
+    font-family: 'Lucida Sans Unicode', 'Arial Unicode MS', sans-serif;
+    font-size: 24px;
+    color: #7209b7;
+    background: #fff;
+    padding: 4px 14px;
+    border-radius: 10px;
+    border: 2px solid #d8b4fe;
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .opt-card {
+    background: #fff;
+    border: 2.5px solid #d8e0fa;
+    border-radius: 15px;
+    padding: 13px 14px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: center;
+    transition: 0.15s;
+  }
+  .opt-card:hover {
+    border-color: var(--secondary);
+    background: #f0f4ff;
+  }
+  .opt-card.correct {
+    background: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #065f46 !important;
+  }
+  .opt-card.wrong {
+    background: #ffe4e6 !important;
+    border-color: #e11d48 !important;
+    color: #881337 !important;
+  }
+
+  /* Игра на алфавитный порядок */
+  .alpha-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .alpha-chip {
+    background: #eef2ff;
+    border: 2px solid #a5b4fc;
+    color: #1e1b4b;
+    font-weight: 800;
+    font-size: 15.5px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .alpha-chip:hover { background: #e0e7ff; }
+  .alpha-chip.used { opacity: 0.38; pointer-events: none; }
+  .alpha-answer-box {
+    min-height: 54px;
+    background: #fff;
+    border: 2.5px dashed #818cf8;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .alpha-slot {
+    background: #4361ee;
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 10px;
+  }
+
+  /* Игра на сопоставление транскрипции (серия пар) */
+  .match-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .match-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    border: 2px solid #e0e7ff;
+    border-radius: 13px;
+    padding: 9px 14px;
+  }
+  .match-sel {
+    font-family: 'Lucida Sans Unicode', 'Segoe UI', sans-serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 2px solid #bfc9f0;
+    background: #f8faff;
+    color: #341f97;
+    min-width: 190px;
+    cursor: pointer;
+  }
+  .match-sel.ok { background: #d1fae5; border-color: #059669; color: #065f46; }
+  .match-sel.err { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+
+  .feedback {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    min-height: 24px;
+  }
+
+  /* Модальные окна */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 28, 48, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 24px;
+    max-width: 840px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    border: 3px solid #ffd166;
+  }
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+  }
+  .cheat-group {
+    background: #f8faff;
+    border: 2px solid #dfe6fc;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .cheat-title {
+    display: inline-block;
+    background: #5f27cd;
+    color: #fff;
+    font-weight: 800;
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 14.5px;
+    margin-bottom: 10px;
+  }
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 8px;
+  }
+  .cheat-row {
+    background: #fff;
+    border: 1.5px solid #d8e0fa;
+    border-radius: 11px;
+    padding: 7px 11px;
+    font-size: 13.5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cheat-row:hover { background: #fffbeb; border-color: #ff9f1c; }
+
+  /* Сертификат */
+  .cert-frame {
+    background: linear-gradient(135deg, #fffdf5 0%, #fff0d6 100%);
+    border: 6px double #ff9f1c;
+    border-radius: 20px;
+    padding: 26px;
+    text-align: center;
+  }
+  .cert-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #b7580d;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .cert-name-input {
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-bottom: 2px dashed #b7580d;
+    background: transparent;
+    color: #22263d;
+    padding: 4px 12px;
+    margin: 10px 0;
+    width: 280px;
+    outline: none;
+  }
+
+  /* Подарок */
+  .gift-box-big {
+    font-size: 76px;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.2s;
+    user-select: none;
+  }
+  .gift-box-big:hover { transform: scale(1.12) rotate(-4deg); }
+  .medal-shelf {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .medal-item {
+    background: #fff9e6;
+    border: 2px solid #ff9f1c;
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-weight: 800;
+    font-size: 13.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div class="badge">Spotlight 3 • Pages 88–89 • Further Reading Practice</div>
+    <h1>🌟 Мега-тренажёр: 30 Интерактивных Игр!</h1>
+    <p>Транскрипция и алфавитный порядок • 6 тем: School Things, School Subjects, Family, Food, Toys, House</p>
+  </div>
+
+  <div class="top-bar">
+    <div class="stats-pill">
+      <span class="pill stars">⭐ Звёзды: <span id="starCount">0</span> / 300</span>
+      <span class="pill done">🏆 Игр пройдено: <span id="doneCount">0</span> / 30</span>
+    </div>
+    <div class="tool-btns">
+      <button class="btn purple" id="openCheatBtn">📚 Шпаргалка (RU + Транскрипция)</button>
+      <button class="btn gold" id="openGiftBtn">🎁 Подарок</button>
+      <button class="btn green" id="openCertBtn">🏅 Сертификат</button>
+      <button class="btn gray" id="musicBtn">🎵 Музыка: ВЫКЛ</button>
+    </div>
+  </div>
+
+  <div class="games-nav">
+    <div class="games-nav-title">Выбери игру (1 – 30):</div>
+    <div class="games-grid" id="gamesGrid"></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+</div>
+
+<!-- Шпаргалка -->
+<div class="modal-backdrop" id="cheatModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 style="margin:0; color:#341f97;">📚 Шпаргалка: все 6 тем (стр. 88–89)</h2>
+      <button class="btn pink" onclick="closeModal('cheatModal')">✖ Закрыть</button>
+    </div>
+    <p style="margin-top:0; color:#56607e; font-size:14px;">В каждом разделе слова уже выстроены в <strong>алфавитном порядке</strong>, указана точная <strong>транскрипция</strong> и русский перевод. Нажми на любое слово для озвучки!</p>
+    <div id="cheatContent"></div>
+  </div>
+</div>
+
+<!-- Подарок -->
+<div class="modal-backdrop" id="giftModal">
+  <div class="modal-box" style="text-align:center;">
+    <div class="modal-top">
+      <h2 style="margin:0; color:#b76900;">🎁 Сундук с сокровищами</h2>
+      <button class="btn pink" onclick="closeModal('giftModal')">✖ Закрыть</button>
+    </div>
+    <div id="giftBody"></div>
+  </div>
+</div>
+
+<!-- Сертификат -->
+<div class="modal-backdrop" id="certModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 style="margin:0; color:#065f46;">🏅 Именной сертификат</h2>
+      <button class="btn pink" onclick="closeModal('certModal')">✖ Закрыть</button>
+    </div>
+    <div class="cert-frame">
+      <div style="font-size:44px;">🌟🏆🌟</div>
+      <div class="cert-title">Сертификат Знатока Транскрипции</div>
+      <p style="font-size:16px; margin:8px 0;">Настоящим награждается</p>
+      <input type="text" class="cert-name-input" id="studentName" placeholder="Впиши имя ученика">
+      <p style="font-size:15px; line-height:1.6; max-width:560px; margin:10px auto;">
+        за успешное прохождение 30 интерактивных игр по теме<br>
+        <strong>«Further Reading Practice» (Spotlight 3, стр. 88–89)</strong>,<br>
+        отличное знание <strong>английской транскрипции</strong> и <strong>алфавитного порядка</strong>!
+      </p>
+      <div style="font-size:18px; font-weight:800; color:#341f97; margin:12px 0;">
+        Набрано звёзд: <span id="certStars">0</span> / 300 • Пройдено игр: <span id="certGames">0</span> / 30
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btn green" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================= ЗВУКОВОЙ ДВИЖОК =================
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, duration, type = 'sine', vol = 0.08) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function playSuccessSfx() {
+  playTone(523.25, 0.14, 'triangle', 0.12);
+  setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.12), 110);
+  setTimeout(() => playTone(783.99, 0.24, 'triangle', 0.14), 220);
+}
+
+function playErrorSfx() {
+  playTone(220, 0.18, 'sawtooth', 0.08);
+  setTimeout(() => playTone(185, 0.24, 'sawtooth', 0.08), 140);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (musicPlaying) {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+    btn.className = 'btn gray';
+  } else {
+    initAudio();
+    musicPlaying = true;
+    btn.textContent = '🎵 Музыка: ВКЛ';
+    btn.className = 'btn green';
+    const melody = [523.25, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 698.46];
+    let step = 0;
+    musicTimer = setInterval(() => {
+      if (!musicPlaying) return;
+      playTone(melody[step % melody.length], 0.28, 'sine', 0.035);
+      step++;
+    }, 430);
+  }
+}
+document.getElementById('musicBtn').onclick = toggleMusic;
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB';
+  u.rate = 0.88;
+  u.pitch = 1.05;
+  window.speechSynthesis.speak(u);
+}
+
+// ================= БАЗА 6 РАЗДЕЛОВ СО СТРАНИЦ 88-89 =================
+const topicsData = [
+  {
+    title: "5. My School Things (Школьные принадлежности)",
+    items: [
+      { word: "book", ipa: "/bʊk/", ru: "книга" },
+      { word: "pen", ipa: "/pen/", ru: "ручка" },
+      { word: "pencil", ipa: "/ˈpensl/", ru: "карандаш" },
+      { word: "rubber", ipa: "/ˈrʌbə/", ru: "ластик" },
+      { word: "ruler", ipa: "/ˈruːlə/", ru: "линейка" },
+      { word: "school bag", ipa: "/ˈskuːl bæɡ/", ru: "школьный рюкзак" }
+    ]
+  },
+  {
+    title: "6. School Subjects (Школьные предметы)",
+    items: [
+      { word: "Art", ipa: "/ɑːt/", ru: "рисование (ИЗО)" },
+      { word: "English", ipa: "/ˈɪŋɡlɪʃ/", ru: "английский язык" },
+      { word: "Geography", ipa: "/dʒiˈɒɡrəfi/", ru: "география" },
+      { word: "History", ipa: "/ˈhɪstəri/", ru: "история" },
+      { word: "Maths", ipa: "/mæθs/", ru: "математика" },
+      { word: "Music", ipa: "/ˈmjuːzɪk/", ru: "музыка" },
+      { word: "PE", ipa: "/ˌpiː ˈiː/", ru: "физкультура" },
+      { word: "Science", ipa: "/ˈsaɪəns/", ru: "естествознание" }
+    ]
+  },
+  {
+    title: "7. My Family (Моя семья)",
+    items: [
+      { word: "brother", ipa: "/ˈbrʌðə/", ru: "брат" },
+      { word: "dad", ipa: "/dæd/", ru: "папа" },
+      { word: "grandma", ipa: "/ˈɡrænmɑː/", ru: "бабушка" },
+      { word: "grandpa", ipa: "/ˈɡrænpɑː/", ru: "дедушка" },
+      { word: "mum", ipa: "/mʌm/", ru: "мама" },
+      { word: "sister", ipa: "/ˈsɪstə/", ru: "сестра" }
+    ]
+  },
+  {
+    title: "8. My Food (Моя еда)",
+    items: [
+      { word: "chicken", ipa: "/ˈtʃɪkɪn/", ru: "курица" },
+      { word: "chocolate", ipa: "/ˈtʃɒklət/", ru: "шоколад" },
+      { word: "eggs", ipa: "/eɡz/", ru: "яйца" },
+      { word: "lemonade", ipa: "/ˌleməˈneɪd/", ru: "лимонад" },
+      { word: "sandwiches", ipa: "/ˈsænwɪdʒɪz/", ru: "бутерброды" },
+      { word: "water", ipa: "/ˈwɔːtə/", ru: "вода" }
+    ]
+  },
+  {
+    title: "9. My Toys (Мои игрушки)",
+    items: [
+      { word: "aeroplane", ipa: "/ˈeərəpleɪn/", ru: "самолётик" },
+      { word: "ball", ipa: "/bɔːl/", ru: "мяч" },
+      { word: "doll", ipa: "/dɒl/", ru: "кукла" },
+      { word: "elephant", ipa: "/ˈelɪfənt/", ru: "слоник" },
+      { word: "rocking horse", ipa: "/ˈrɒkɪŋ hɔːs/", ru: "лошадка-качалка" },
+      { word: "tea set", ipa: "/ˈtiː set/", ru: "чайный сервиз" }
+    ]
+  },
+  {
+    title: "10. My House (Мой дом)",
+    items: [
+      { word: "armchair", ipa: "/ˈɑːmtʃeə/", ru: "кресло" },
+      { word: "bed", ipa: "/bed/", ru: "кровать" },
+      { word: "bedroom", ipa: "/ˈbedruːm/", ru: "спальня" },
+      { word: "cupboard", ipa: "/ˈkʌbəd/", ru: "шкаф / буфет" },
+      { word: "fridge", ipa: "/frɪdʒ/", ru: "холодильник" },
+      { word: "garden", ipa: "/ˈɡɑːdn/", ru: "сад" },
+      { word: "lamp", ipa: "/læmp/", ru: "лампа" },
+      { word: "mirror", ipa: "/ˈmɪrə/", ru: "зеркало" }
+    ]
+  }
+];
+
+// ================= 30 ИНТЕРАКТИВНЫХ ИГР ПО СТР. 88–89 =================
+const games = [
+  // Блок 1: Упр. 5 — My School Things (Игры 1–5)
+  {
+    id: 1, topic: "My School Things", title: "Игра 1: Прочитай транскрипцию /ˈpensl/",
+    desc: "Какое школьное слово спрятано за этой транскрипцией?",
+    type: "choice", prompt: "Транскрипция:", ipa: "/ˈpensl/",
+    options: ["pencil ✏️", "pen 🖊️", "book 📘", "ruler 📏"], answer: "pencil ✏️"
+  },
+  {
+    id: 2, topic: "My School Things", title: "Игра 2: Найди транскрипцию слова «rubber»",
+    desc: "Выбери правильную транскрипцию для слова rubber (ластик):",
+    type: "choice", prompt: "rubber (ластик)",
+    options: ["/ˈrʌbə/", "/ˈruːlə/", "/bʊk/", "/pen/"], answer: "/ˈrʌbə/"
+  },
+  {
+    id: 3, topic: "My School Things", title: "Игра 3: Соотнеси транскрипцию (Упр. 5)",
+    desc: "Подбери правильную транскрипцию к 4 словам из раздела My School Things:",
+    type: "match",
+    pairs: [
+      { word: "school bag", ipa: "/ˈskuːl bæɡ/" },
+      { word: "ruler", ipa: "/ˈruːlə/" },
+      { word: "book", ipa: "/bʊk/" },
+      { word: "pen", ipa: "/pen/" }
+    ]
+  },
+  {
+    id: 4, topic: "My School Things", title: "Игра 4: Алфавитный порядок (School Things)",
+    desc: "Нажимай на слова в строгом АЛФАВИТНОМ порядке (от A до Z):",
+    type: "alpha",
+    words: ["ruler", "book", "pencil", "rubber", "pen", "school bag"]
+  },
+  {
+    id: 5, topic: "My School Things", title: "Игра 5: Угадай школьный предмет на слух",
+    desc: "Послушай диктора и выбери услышанное слово:",
+    type: "audio", sayWord: "school bag",
+    options: ["school bag 🎒", "rubber 🧽", "pencil ✏️", "ruler 📏"], answer: "school bag 🎒"
+  },
+
+  // Блок 2: Упр. 6 — School Subjects (Игры 6–10)
+  {
+    id: 6, topic: "School Subjects", title: "Игра 6: Прочитай транскрипцию /ˈsaɪəns/",
+    desc: "Какой школьный предмет записан в транскрипции?",
+    type: "choice", prompt: "Школьный предмет:", ipa: "/ˈsaɪəns/",
+    options: ["Science 🔬", "History 🏛️", "Maths ➗", "Art 🎨"], answer: "Science 🔬"
+  },
+  {
+    id: 7, topic: "School Subjects", title: "Игра 7: Прочитай транскрипцию /dʒiˈɒɡrəfi/",
+    desc: "Какой предмет скрывается за этой длинной транскрипцией?",
+    type: "choice", prompt: "Школьный предмет:", ipa: "/dʒiˈɒɡrəfi/",
+    options: ["Geography 🌍", "English 🇬🇧", "Music 🎵", "PE ⚽"], answer: "Geography 🌍"
+  },
+  {
+    id: 8, topic: "School Subjects", title: "Игра 8: Соотнеси транскрипцию (Упр. 6)",
+    desc: "Выбери правильную транскрипцию для каждого школьного предмета:",
+    type: "match",
+    pairs: [
+      { word: "English", ipa: "/ˈɪŋɡlɪʃ/" },
+      { word: "Maths", ipa: "/mæθs/" },
+      { word: "History", ipa: "/ˈhɪstəri/" },
+      { word: "Music", ipa: "/ˈmjuːzɪk/" }
+    ]
+  },
+  {
+    id: 9, topic: "School Subjects", title: "Игра 9: Алфавитный порядок (Subjects)",
+    desc: "Расставь школьные предметы по алфавиту (нажимай по порядку):",
+    type: "alpha",
+    words: ["Music", "Art", "History", "English", "Geography", "Maths"]
+  },
+  {
+    id: 10, topic: "School Subjects", title: "Игра 10: Транскрипция предметов Art и PE",
+    desc: "Как записывается слово «Art» (рисование) в транскрипции?",
+    type: "choice", prompt: "Art (рисование)",
+    options: ["/ɑːt/", "/ˌpiː ˈiː/", "/mæθs/", "/ˈmjuːzɪk/"], answer: "/ɑːt/"
+  },
+
+  // Блок 3: Упр. 7 — My Family (Игры 11–15)
+  {
+    id: 11, topic: "My Family", title: "Игра 11: Прочитай транскрипцию /ˈbrʌðə/",
+    desc: "Кто из членов семьи записан в транскрипции?",
+    type: "choice", prompt: "Член семьи:", ipa: "/ˈbrʌðə/",
+    options: ["brother 👦", "sister 👧", "dad 👨", "grandma 👵"], answer: "brother 👦"
+  },
+  {
+    id: 12, topic: "My Family", title: "Игра 12: Найди транскрипцию слова «grandpa»",
+    desc: "Выбери правильную транскрипцию для слова grandpa (дедушка):",
+    type: "choice", prompt: "grandpa (дедушка)",
+    options: ["/ˈɡrænpɑː/", "/ˈɡrænmɑː/", "/mʌm/", "/dæd/"], answer: "/ˈɡrænpɑː/"
+  },
+  {
+    id: 13, topic: "My Family", title: "Игра 13: Соотнеси транскрипцию (Упр. 7)",
+    desc: "Соедини слова из темы «Моя семья» с их транскрипцией:",
+    type: "match",
+    pairs: [
+      { word: "mum", ipa: "/mʌm/" },
+      { word: "dad", ipa: "/dæd/" },
+      { word: "sister", ipa: "/ˈsɪstə/" },
+      { word: "grandma", ipa: "/ˈɡrænmɑː/" }
+    ]
+  },
+  {
+    id: 14, topic: "My Family", title: "Игра 14: Алфавитный порядок (My Family)",
+    desc: "Расставь всех членов семьи по алфавиту:",
+    type: "alpha",
+    words: ["sister", "mum", "brother", "grandpa", "dad", "grandma"]
+  },
+  {
+    id: 15, topic: "My Family", title: "Игра 15: Послушай и выбери слово (Семья)",
+    desc: "Нажми «🔊 Послушать слово» и выбери правильный вариант:",
+    type: "audio", sayWord: "grandma",
+    options: ["grandma 👵", "grandpa 👴", "brother 👦", "sister 👧"], answer: "grandma 👵"
+  },
+
+  // Блок 4: Упр. 8 — My Food (Игры 16–20)
+  {
+    id: 16, topic: "My Food", title: "Игра 16: Прочитай транскрипцию /ˈtʃɒklət/",
+    desc: "Какое лакомство записано в транскрипции?",
+    type: "choice", prompt: "Еда:", ipa: "/ˈtʃɒklət/",
+    options: ["chocolate 🍫", "chicken 🍗", "lemonade 🍋", "water 💧"], answer: "chocolate 🍫"
+  },
+  {
+    id: 17, topic: "My Food", title: "Игра 17: Прочитай транскрипцию /ˈsænwɪdʒɪz/",
+    desc: "Какое слово из списка еды так читается?",
+    type: "choice", prompt: "Еда:", ipa: "/ˈsænwɪdʒɪz/",
+    options: ["sandwiches 🥪", "eggs 🥚", "chicken 🍗", "lemonade 🥤"], answer: "sandwiches 🥪"
+  },
+  {
+    id: 18, topic: "My Food", title: "Игра 18: Соотнеси транскрипцию (Упр. 8)",
+    desc: "Подбери правильную транскрипцию к словам из темы «Еда»:",
+    type: "match",
+    pairs: [
+      { word: "chicken", ipa: "/ˈtʃɪkɪn/" },
+      { word: "water", ipa: "/ˈwɔːtə/" },
+      { word: "lemonade", ipa: "/ˌleməˈneɪd/" },
+      { word: "eggs", ipa: "/eɡz/" }
+    ]
+  },
+  {
+    id: 19, topic: "My Food", title: "Игра 19: Алфавитный порядок (My Food)",
+    desc: "Расставь названия еды и напитков по алфавиту:",
+    type: "alpha",
+    words: ["water", "chicken", "eggs", "sandwiches", "chocolate", "lemonade"]
+  },
+  {
+    id: 20, topic: "My Food", title: "Игра 20: Послушай и угадай напиток",
+    desc: "Нажми «🔊 Послушать слово» и выбери то, что сказал диктор:",
+    type: "audio", sayWord: "lemonade",
+    options: ["lemonade 🍋", "water 💧", "chocolate 🍫", "eggs 🥚"], answer: "lemonade 🍋"
+  },
+
+  // Блок 5: Упр. 9 — My Toys (Игры 21–25)
+  {
+    id: 21, topic: "My Toys", title: "Игра 21: Прочитай транскрипцию /ˈeərəpleɪn/",
+    desc: "Какая игрушка спряталась в этой транскрипции?",
+    type: "choice", prompt: "Игрушка:", ipa: "/ˈeərəpleɪn/",
+    options: ["aeroplane ✈️", "elephant 🐘", "rocking horse 🐎", "tea set 🫖"], answer: "aeroplane ✈️"
+  },
+  {
+    id: 22, topic: "My Toys", title: "Игра 22: Найди транскрипцию слова «rocking horse»",
+    desc: "Выбери правильную транскрипцию для лошадки-качалки:",
+    type: "choice", prompt: "rocking horse (лошадка-качалка)",
+    options: ["/ˈrɒkɪŋ hɔːs/", "/ˈtiː set/", "/ˈelɪfənt/", "/bɔːl/"], answer: "/ˈrɒkɪŋ hɔːs/"
+  },
+  {
+    id: 23, topic: "My Toys", title: "Игра 23: Соотнеси транскрипцию (Упр. 9)",
+    desc: "Соедини названия игрушек с их транскрипцией:",
+    type: "match",
+    pairs: [
+      { word: "tea set", ipa: "/ˈtiː set/" },
+      { word: "doll", ipa: "/dɒl/" },
+      { word: "elephant", ipa: "/ˈelɪfənt/" },
+      { word: "ball", ipa: "/bɔːl/" }
+    ]
+  },
+  {
+    id: 24, topic: "My Toys", title: "Игра 24: Алфавитный порядок (My Toys)",
+    desc: "Расставь все 6 игрушек в алфавитном порядке:",
+    type: "alpha",
+    words: ["tea set", "ball", "elephant", "aeroplane", "rocking horse", "doll"]
+  },
+  {
+    id: 25, topic: "My Toys", title: "Игра 25: Послушай и выбери игрушку",
+    desc: "Нажми «🔊 Послушать слово» и угадай игрушку:",
+    type: "audio", sayWord: "elephant",
+    options: ["elephant 🐘", "aeroplane ✈️", "doll 🪆", "tea set 🫖"], answer: "elephant 🐘"
+  },
+
+  // Блок 6: Упр. 10 — My House + Финал (Игры 26–30)
+  {
+    id: 26, topic: "My House", title: "Игра 26: Прочитай транскрипцию /ˈkʌbəd/",
+    desc: "Внимание на коварное слово! Как пишется слово с транскрипцией /ˈkʌbəd/?",
+    type: "choice", prompt: "Мебель в доме:", ipa: "/ˈkʌbəd/",
+    options: ["cupboard (шкаф) 🗄️", "fridge (холодильник) 🧊", "armchair (кресло) 🛋️", "mirror (зеркало) 🪞"], answer: "cupboard (шкаф) 🗄️"
+  },
+  {
+    id: 27, topic: "My House", title: "Игра 27: Прочитай транскрипцию /frɪdʒ/",
+    desc: "Какой предмет в доме записан в транскрипции?",
+    type: "choice", prompt: "В доме:", ipa: "/frɪdʒ/",
+    options: ["fridge 🧊", "garden 🌳", "lamp 💡", "bedroom 🛏️"], answer: "fridge 🧊"
+  },
+  {
+    id: 28, topic: "My House", title: "Игра 28: Соотнеси транскрипцию (Упр. 10)",
+    desc: "Подбери правильную транскрипцию к словам из темы «Мой дом»:",
+    type: "match",
+    pairs: [
+      { word: "armchair", ipa: "/ˈɑːmtʃeə/" },
+      { word: "mirror", ipa: "/ˈmɪrə/" },
+      { word: "garden", ipa: "/ˈɡɑːdn/" },
+      { word: "bedroom", ipa: "/ˈbedruːm/" }
+    ]
+  },
+  {
+    id: 29, topic: "My House", title: "Игра 29: Алфавитный порядок (My House)",
+    desc: "Расставь слова из темы «Мой дом» по алфавиту:",
+    type: "alpha",
+    words: ["mirror", "bed", "garden", "armchair", "fridge", "cupboard"]
+  },
+  {
+    id: 30, topic: "Супер-финал!", title: "Игра 30: Супер-блиц по страницам 88–89",
+    desc: "Какое слово идёт ПЕРВЫМ по алфавиту среди всех слов на страницах 88–89?",
+    type: "choice", prompt: "Самое первое слово по алфавиту (начинается на ae...):",
+    options: ["aeroplane ✈️", "armchair 🛋️", "Art 🎨", "brother 👦"], answer: "aeroplane ✈️"
+  }
+];
+
+let currentGameIdx = 0;
+let completedGames = new Set();
+let stars = 0;
+
+function addReward(gameId) {
+  if (!completedGames.has(gameId)) {
+    completedGames.add(gameId);
+    stars += 10;
+    document.getElementById('starCount').textContent = stars;
+    document.getElementById('doneCount').textContent = completedGames.size;
+  }
+  playSuccessSfx();
+  renderGrid();
+}
+
+function renderGrid() {
+  const grid = document.getElementById('gamesGrid');
+  grid.innerHTML = '';
+  games.forEach((g, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'g-num-btn' +
+      (idx === currentGameIdx ? ' active' : '') +
+      (completedGames.has(g.id) ? ' completed' : '');
+    btn.textContent = completedGames.has(g.id) ? `${g.id}✓` : g.id;
+    btn.onclick = () => {
+      currentGameIdx = idx;
+      renderGrid();
+      renderGame();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function renderGame() {
+  const g = games[currentGameIdx];
+  const stage = document.getElementById('stage');
+
+  let html = `
+    <div class="game-card">
+      <div class="game-header">
+        <div class="game-title">${g.title}</div>
+        <span class="topic-tag">${g.topic}</span>
+      </div>
+      <div class="game-desc">${g.desc}</div>
+  `;
+
+  if (g.type === 'choice' || g.type === 'audio') {
+    html += `<div class="prompt-banner">${g.prompt || 'Послушай слово:'}`;
+    if (g.ipa) {
+      html += `<div><span class="ipa-big">${g.ipa}</span></div>`;
+    }
+    if (g.type === 'audio') {
+      html += `<div style="margin-top:10px;"><button class="btn pink" onclick="speak('${g.sayWord}')">🔊 Послушать слово</button></div>`;
+    }
+    html += `</div><div class="options-grid" id="optsBox"></div>`;
+  } else if (g.type === 'match') {
+    html += `<div class="match-list" id="matchList"></div>
+             <button class="btn green" id="checkMatchBtn">✅ Проверить транскрипцию</button>`;
+  } else if (g.type === 'alpha') {
+    html += `
+      <div class="alpha-pool" id="alphaPool"></div>
+      <div class="alpha-answer-box" id="alphaAnsBox"><span style="color:#94a3b8; font-size:14px;">Нажимай на слова сверху в алфавитном порядке...</span></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn green" id="checkAlphaBtn">✅ Проверить порядок</button>
+        <button class="btn gray" id="resetAlphaBtn">↺ Сбросить</button>
+      </div>
+    `;
+  }
+
+  html += `
+      <div class="feedback" id="gameFeedback"></div>
+      <div style="display:flex; justify-content:space-between; margin-top:18px; flex-wrap:wrap; gap:8px;">
+        <button class="btn gray" ${currentGameIdx === 0 ? 'disabled' : ''} onclick="prevGame()">⬅️ Предыдущая игра</button>
+        <button class="btn pink" onclick="nextGame()">${currentGameIdx === games.length - 1 ? '🏅 Открыть сертификат' : 'Следующая игра ➡️'}</button>
+      </div>
+    </div>
+  `;
+
+  stage.innerHTML = html;
+
+  if (g.type === 'choice' || g.type === 'audio') {
+    const box = document.getElementById('optsBox');
+    g.options.forEach(opt => {
+      const card = document.createElement('div');
+      card.className = 'opt-card';
+      card.textContent = opt;
+      card.onclick = () => {
+        const fb = document.getElementById('gameFeedback');
+        const cleanWord = opt.replace(/\([^)]*\)/g, '').replace(/[^\w\s'-]/g, '').trim();
+        if (cleanWord && !opt.startsWith('/')) speak(cleanWord);
+
+        if (opt === g.answer) {
+          card.classList.add('correct');
+          fb.style.color = '#065f46';
+          fb.textContent = '🎉 Молодец! Абсолютно верно! +10 звёзд!';
+          addReward(g.id);
+        } else {
+          card.classList.add('wrong');
+          fb.style.color = '#e11d48';
+          fb.textContent = '❌ Попробуй ещё раз! Загляни в Шпаргалку (RU + Транскрипция).';
+          playErrorSfx();
+        }
+      };
+      box.appendChild(card);
+    });
+    if (g.type === 'audio') {
+      setTimeout(() => speak(g.sayWord), 250);
+    }
+  } else if (g.type === 'match') {
+    const list = document.getElementById('matchList');
+    const shuffledIpas = [...g.pairs.map(p => p.ipa)].sort(() => Math.random() - 0.5);
+    g.pairs.forEach((p, idx) => {
+      const row = document.createElement('div');
+      row.className = 'match-item';
+      row.innerHTML = `
+        <div style="display:flex; align-items:center; gap:8px;">
+          <strong style="font-size:17px;">${idx + 1}. ${p.word}</strong>
+          <button class="btn" style="padding:4px 9px; font-size:12px;" onclick="speak('${p.word}')">🔊</button>
+        </div>
+        <select class="match-sel" data-ans="${p.ipa}">
+          <option value="">Выбери транскрипцию...</option>
+          ${shuffledIpas.map(ipa => `<option value="${ipa}">${ipa}</option>`).join('')}
+        </select>
+      `;
+      list.appendChild(row);
+    });
+    document.getElementById('checkMatchBtn').onclick = () => {
+      const sels = list.querySelectorAll('.match-sel');
+      let ok = 0;
+      sels.forEach(s => {
+        s.classList.remove('ok', 'err');
+        if (s.value === s.dataset.ans) {
+          s.classList.add('ok');
+          ok++;
+        } else {
+          s.classList.add('err');
+        }
+      });
+      const fb = document.getElementById('gameFeedback');
+      if (ok === sels.length) {
+        fb.style.color = '#065f46';
+        fb.textContent = '🎉 Великолепно! Вся транскрипция подобрана правильно! +10 звёзд!';
+        addReward(g.id);
+      } else {
+        fb.style.color = '#e11d48';
+        fb.textContent = `Правильно: ${ok} из ${sels.length}. Исправь красные поля!`;
+        playErrorSfx();
+      }
+    };
+  } else if (g.type === 'alpha') {
+    const pool = document.getElementById('alphaPool');
+    const ansBox = document.getElementById('alphaAnsBox');
+    let picked = [];
+    const correctOrder = [...g.words].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+
+    function renderAlpha() {
+      pool.innerHTML = '';
+      g.words.forEach(w => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'alpha-chip' + (picked.includes(w) ? ' used' : '');
+        b.textContent = w;
+        b.onclick = () => {
+          speak(w);
+          picked.push(w);
+          renderAlpha();
+        };
+        pool.appendChild(b);
+      });
+
+      if (picked.length === 0) {
+        ansBox.innerHTML = '<span style="color:#94a3b8; font-size:14px;">Нажимай на слова сверху в алфавитном порядке...</span>';
+      } else {
+        ansBox.innerHTML = picked.map((w, i) => `<span class="alpha-slot">${i + 1}. ${w}</span>`).join('');
+      }
+    }
+    renderAlpha();
+
+    document.getElementById('resetAlphaBtn').onclick = () => {
+      picked = [];
+      document.getElementById('gameFeedback').textContent = '';
+      renderAlpha();
+    };
+
+    document.getElementById('checkAlphaBtn').onclick = () => {
+      const fb = document.getElementById('gameFeedback');
+      if (picked.length < correctOrder.length) {
+        fb.style.color = '#e11d48';
+        fb.textContent = 'Выбери все слова из списка выше!';
+        playErrorSfx();
+        return;
+      }
+      const isOk = picked.every((val, idx) => val === correctOrder[idx]);
+      if (isOk) {
+        fb.style.color = '#065f46';
+        fb.textContent = '🎉 Супер! Идеальный алфавитный порядок! +10 звёзд!';
+        addReward(g.id);
+      } else {
+        fb.style.color = '#e11d48';
+        fb.textContent = '❌ Ошибка в алфавитном порядке! Нажми «Сбросить» и проверь первые буквы (A, B, C, D...).';
+        playErrorSfx();
+      }
+    };
+  }
+}
+
+function prevGame() {
+  if (currentGameIdx > 0) {
+    currentGameIdx--;
+    renderGrid();
+    renderGame();
+  }
+}
+
+function nextGame() {
+  if (currentGameIdx < games.length - 1) {
+    currentGameIdx++;
+    renderGrid();
+    renderGame();
+  } else {
+    openCert();
+  }
+}
+
+// ================= МОДАЛЬНЫЕ ОКНА =================
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+document.getElementById('openCheatBtn').onclick = () => {
+  const box = document.getElementById('cheatContent');
+  box.innerHTML = '';
+  topicsData.forEach(sec => {
+    const div = document.createElement('div');
+    div.className = 'cheat-group';
+    let rowsHtml = '<div class="cheat-grid">';
+    sec.items.forEach((it, idx) => {
+      rowsHtml += `
+        <div class="cheat-row" onclick="speak('${it.word}')">
+          <span><strong>${idx + 1}. ${it.word}</strong> <span style="color:#7209b7; font-weight:700;">${it.ipa}</span></span>
+          <span style="color:#56607e;">${it.ru} 🔊</span>
+        </div>
+      `;
+    });
+    rowsHtml += '</div>';
+    div.innerHTML = `<div class="cheat-title">${sec.title}</div>${rowsHtml}`;
+    box.appendChild(div);
+  });
+  document.getElementById('cheatModal').classList.add('open');
+};
+
+document.getElementById('openGiftBtn').onclick = () => {
+  const body = document.getElementById('giftBody');
+  const unlocked = completedGames.size >= 6;
+  body.innerHTML = `
+    <p style="font-size:15px; color:#56607e;">
+      Пройди хотя бы <strong>6 игр</strong> (набери 60 звёзд), чтобы открыть сундук с сокровищами!
+    </p>
+    <div class="gift-box-big" id="giftEmoji">${unlocked ? '🎁' : '🔒'}</div>
+    <div id="giftReveal" style="margin-top:12px; font-size:17px; font-weight:800; color:#341f97;">
+      ${unlocked ? '👆 Нажми на сундук с подарком, чтобы открыть!' : `Пока набрано ${stars} / 60 звёзд. Продолжай играть!`}
+    </div>
+    <div class="medal-shelf">
+      ${completedGames.size >= 1 ? '<div class="medal-item">🥉 Значок новичка (1 игра)</div>' : ''}
+      ${completedGames.size >= 6 ? '<div class="medal-item">🥈 Медаль Алфавита (6 игр)</div>' : ''}
+      ${completedGames.size >= 15 ? '<div class="medal-item">🥇 Орден Транскрипции (15 игр)</div>' : ''}
+      ${completedGames.size >= 30 ? '<div class="medal-item">👑 Корона Гранд-Мастера (30 игр)</div>' : ''}
+    </div>
+  `;
+  if (unlocked) {
+    document.getElementById('giftEmoji').onclick = function() {
+      this.textContent = '🦄✨👑✨🏆';
+      playSuccessSfx();
+      document.getElementById('giftReveal').innerHTML =
+        '🎉 Поздравляем! Твой приз — <strong>Волшебный Единорог Знаний</strong> и <strong>Золотой Кубок Полиглота</strong>!';
+    };
+  }
+  document.getElementById('giftModal').classList.add('open');
+};
+
+function openCert() {
+  document.getElementById('certStars').textContent = stars;
+  document.getElementById('certGames').textContent = completedGames.size;
+  document.getElementById('certModal').classList.add('open');
+}
+document.getElementById('openCertBtn').onclick = openCert;
+
+renderGrid();
+renderGame();
+</script>
+</body>
+</html>
